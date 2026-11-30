@@ -1,0 +1,1 @@
+{"name":"saas-funnel-retention","private":true,"type":"module","scripts":{"test":"node --test","report":"node src/report.mjs"},"engines":{"node":">=22"}}
