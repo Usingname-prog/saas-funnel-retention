@@ -1,0 +1,2 @@
+# Interview guide
+Explain why stage conversion uses the preceding stage as denominator, while cohort retention always uses original signup count. Distinguish a zero from a censored month. Explain deterministic generation and why channel differences cannot establish causality. Review ES modules, array filter/map, pure functions, DOM events and Node test assertions. Reproduce the report and explain the hand-calculated test before listing this AI-assisted project on a CV. Suitable for product analytics, BI and junior web/data tooling roles.
