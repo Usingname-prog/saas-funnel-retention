@@ -1,0 +1,4 @@
+import {generate,analyze} from './analytics.mjs';
+const users=generate(); const select=document.querySelector('#channel');
+function render(){const data=analyze(users.filter(u=>select.value==='All'||u.channel===select.value)); document.querySelector('#funnel').innerHTML=data.funnel.map(s=>`<article><strong>${s.stage}</strong><p>${s.count} users · ${s.conversion??'—'}%</p><meter min="0" max="${data.funnel[0].count||1}" value="${s.count}"></meter></article>`).join('');document.querySelector('#cohorts').innerHTML='<thead><tr><th>Signup month</th><th>Users</th>'+Array.from({length:6},(_,i)=>`<th>M${i}</th>`).join('')+'</tr></thead><tbody>'+data.cohorts.map(c=>`<tr><th>${['Jan','Feb','Mar','Apr','May','Jun'][c.cohort]}</th><td>${c.size}</td>${c.retention.map(v=>`<td style="background:rgba(30,110,180,${(v??0)/180})">${v===null?'—':v+'%'}</td>`).join('')}</tr>`).join('')+'</tbody>';}
+select.addEventListener('change',render);render();
